@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:3102
+
+### Health
+GET {{baseUrl}}/health
+
+### OpenAPI
+GET {{baseUrl}}/openapi.json
+
+### Listar gastos por mes
+GET {{baseUrl}}/expenses?month=2026-12
+
+### Crear gasto
+POST {{baseUrl}}/expenses
+Content-Type: application/json
+
+{
+  "title": "Café de ejemplo",
+  "cents": 450,
+  "category": "Comida",
+  "date": "2026-12-18"
+}
+
+### Resumen por mes y categoría
+GET {{baseUrl}}/summary?month=2026-12
+
