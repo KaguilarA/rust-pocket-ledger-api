@@ -21,15 +21,15 @@ Invoke-RestMethod http://localhost:3102/openapi.json
 
 ## Rutas
 
-| Ruta | Función |
-| --- | --- |
-| `GET /expenses` | Listar gastos por mes |
-| `POST /expenses` | Crear gasto |
-| `GET /expenses/{id}` | Consultar gasto |
-| `PUT /expenses/{id}` | Reemplazar gasto |
-| `DELETE /expenses/{id}` | Eliminar gasto |
-| `GET /summary` | Resumen por mes y categoría |
-| `PUT /budgets/{month}` | Guardar presupuesto mensual |
+| Ruta                    | Función                     |
+| ----------------------- | --------------------------- |
+| `GET /expenses`         | Listar gastos por mes       |
+| `POST /expenses`        | Crear gasto                 |
+| `GET /expenses/{id}`    | Consultar gasto             |
+| `PUT /expenses/{id}`    | Reemplazar gasto            |
+| `DELETE /expenses/{id}` | Eliminar gasto              |
+| `GET /summary`          | Resumen por mes y categoría |
+| `PUT /budgets/{month}`  | Guardar presupuesto mensual |
 
 Especificación completa: [openapi.json](openapi.json), también disponible mediante HTTP. Ejemplos ejecutables con VS Code REST Client: [requests.http](requests.http).
 
@@ -80,12 +80,12 @@ Las pruebas HTTP pasan por el Router real con `tower::ServiceExt::oneshot`, migr
 
 ## Configuración
 
-| Variable | Valor predeterminado |
-| --- | --- |
-| `BIND_ADDRESS` | `127.0.0.1:3102` |
-| `DATABASE_PATH` | `data/app.db` |
-| `CORS_ORIGIN` | `http://localhost:8081` |
-| `RUST_LOG` | `info` |
+| Variable        | Valor predeterminado    |
+| --------------- | ----------------------- |
+| `BIND_ADDRESS`  | `127.0.0.1:3102`        |
+| `DATABASE_PATH` | `data/app.db`           |
+| `CORS_ORIGIN`   | `http://localhost:8081` |
+| `RUST_LOG`      | `info`                  |
 
 Se leen variables del proceso; no se carga `.env` automáticamente. Los cuerpos JSON tienen un límite de 32 KiB. Los errores de dominio y extractores JSON/query usan `{"error":{"code":"...","message":"..."}}`. No se exponen detalles de SQL en las respuestas.
 
@@ -107,3 +107,10 @@ El volumen conserva SQLite; el contenedor usa un usuario sin privilegios. El Doc
 ## Alcance
 
 Demo de un único workspace, sin autenticación ni aislamiento entre usuarios. Usa datos ficticios. Antes de exponerla como servicio compartido harían falta autenticación, autorización y una política de acceso por propietario. Se mantiene el binding local de forma predeterminada.
+
+## Documentación y mantenimiento
+
+- [Índice de documentación](docs/README.md): ejecución, arquitectura, datos, decisiones, integración, pruebas y entrevista.
+- [Mapa del código y README por capa](src/readme.md).
+- [Contribuir](CONTRIBUTING.md), [seguridad](SECURITY.md) e [historial](CHANGELOG.md).
+- [AGENTS.md](AGENTS.md) define las reglas del propietario; [CLAUDE.md](CLAUDE.md) referencia las mismas instrucciones.
